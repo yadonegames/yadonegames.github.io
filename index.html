@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing on this page loads from anywhere else: no fonts, no scripts, no trackers. Its two pictures sit beside it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Room Temperature, a first-person co-op puzzle game for two by Yadone.">
+<title>Yadone: Room Temperature</title>
+<!--
+  The home page of Yadone's site (docs/release/site/README.md says where it lives and how to change it).
+  Its words come from docs/release/epic_page/DESCRIPTION.md (short description, blocks 1, 6 and 9): change them together.
+  No price, no release date, no online play named, no store named.
+-->
+<style>
+  :root { color-scheme: light dark; --ink: #2b1b14; --paper: #fbf7f0; --line: #d9cdb8; --soft: #6b5546; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #efe6da; --paper: #1d1714; --line: #4a3d33; --soft: #c2b2a2; } }
+  html { background: var(--paper); color: var(--ink); }
+  body { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem;
+         font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+           padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+  .studio { font-weight: 700; letter-spacing: 0.04em; }
+  header nav a { margin-left: 1rem; }
+  a { color: inherit; text-underline-offset: 0.15em; }
+  .logo { display: block; margin: 2rem auto 0.5rem; padding: 1.25rem 1.5rem; border-radius: 1rem;
+          background: #fbf7f0; max-width: 100%; width: 30rem; box-sizing: border-box; }
+  .logo img { display: block; width: 100%; height: auto; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lede { font-size: 1.2rem; text-align: center; margin: 1rem auto 1.75rem; max-width: 38rem; }
+  figure { margin: 0 0 1.5rem; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 0.75rem; }
+  figcaption { color: var(--soft); font-size: 0.9rem; margin-top: 0.4rem; text-align: center; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+  ul { padding-left: 1.4rem; }
+  li { margin: 0.35rem 0; }
+  footer { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header>
+  <span class="studio">YADONE</span>
+  <nav><a href="/privacy/">Privacy</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<h1>Room Temperature</h1>
+<div class="logo"><img src="logo.png" width="960" height="356" alt="Room Temperature"></div>
+<p class="lede">Two little felt toys, one made to look like fire and one like ice, fall into a split in their owner's table. A first-person co-op puzzle game for two: stand on each other, step through rift gates, and team up with your own past selves. Then outwit them.</p>
+<figure>
+  <img src="screenshot.jpg" width="1280" height="720" alt="Frost, a blue hexagon-shaped felt toy, and Ember, a round red one with a flame on his head, each seen through the other's eyes in split-screen.">
+  <figcaption>Frost and Ember, each through the other's eyes.</figcaption>
+</figure>
+
+<h2>The game</h2>
+<p>Room Temperature is a first-person puzzle game for exactly two, set on one cluttered worktable. Ember comes from the warm rows of a temperature quilt, made to look like fire. Frost comes from the cold rows, made to look like ice. They are, unfortunately, made of felt, and what they find, room after room, is that they are only really useful together.</p>
+<p>No room can be solved by one of them alone. Play side by side in split-screen, or on your own, switching between the two whenever you like.</p>
+<ul>
+  <li>More than 50 levels in seven worlds, over 200 rooms in all</li>
+  <li>Your past selves play back beside you, and in Rival trials they work against you</li>
+  <li>Rift gates, shared weight, light and shadow, and four tools, two each</li>
+  <li>Thinky, not twitchy: nothing gives you less than three seconds</li>
+</ul>
+<p>Coming to PC: Windows and macOS.</p>
+
+<h2>Made with AI tools</h2>
+<p>Room Temperature is directed by one developer and made with AI tools. An AI assistant wrote the game's code, which also builds its art, animation and sound effects, wrote its words and designed its levels, to the developer's direction. The music was made with an AI music generator. No AI runs while you play, and the game does not connect to any AI service.</p>
+
+<h2 id="contact">Contact</h2>
+<p>Questions, bugs or press: <a href="mailto:roomtemperaturegames@hotmail.com">roomtemperaturegames@hotmail.com</a></p>
+<p><a href="/privacy/">Privacy policy</a></p>
+</main>
+<footer>© 2026 Yadone. Room Temperature, Ember and Frost are Yadone's.</footer>
+</body>
+</html>
