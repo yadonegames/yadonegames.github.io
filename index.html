@@ -3,73 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Nothing on this page loads from anywhere else: no fonts, no scripts, no trackers. Its two pictures sit beside it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<!-- Nothing on this site loads from anywhere else: no fonts, scripts or trackers from other places, no cookies. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Room Temperature, a first-person co-op puzzle game for two by Yadone.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf5ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16100d" media="(prefers-color-scheme: dark)">
 <title>Yadone: Room Temperature</title>
+<meta name="description" content="Room Temperature, a first-person co-op puzzle game for two by Yadone.">
+<link rel="canonical" href="https://yadonegames.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yadone">
+<meta property="og:title" content="Room Temperature, by Yadone">
+<meta property="og:description" content="A first-person co-op puzzle game for two: stand on each other, step through rift gates, and team up with your own past selves. Then outwit them.">
+<meta property="og:url" content="https://yadonegames.com/">
+<meta property="og:image" content="https://yadonegames.com/img/share.jpg">
+<meta property="og:image:alt" content="Ember and Frost, two small felt toys, stand on glowing plates under the Room Temperature logo.">
+<meta name="twitter:card" content="summary_large_image">
 <!--
-  The home page of Yadone's site (docs/release/site/README.md says where it lives and how to change it).
-  Its words come from docs/release/epic_page/DESCRIPTION.md (short description, blocks 1, 6 and 9): change them together.
-  No price, no release date, no online play named, no store named.
+  The home page of Yadone's site. docs/release/site/README.md says where it lives, how to publish it and the rules every page keeps.
+  Its words follow the game's own descriptions: the site's README lists the files to change together.
 -->
-<style>
-  :root { color-scheme: light dark; --ink: #2b1b14; --paper: #fbf7f0; --line: #d9cdb8; --soft: #6b5546; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #efe6da; --paper: #1d1714; --line: #4a3d33; --soft: #c2b2a2; } }
-  html { background: var(--paper); color: var(--ink); }
-  body { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem;
-         font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-           padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
-  .studio { font-weight: 700; letter-spacing: 0.04em; }
-  header nav a { margin-left: 1rem; }
-  a { color: inherit; text-underline-offset: 0.15em; }
-  .logo { display: block; margin: 2rem auto 0.5rem; padding: 1.25rem 1.5rem; border-radius: 1rem;
-          background: #fbf7f0; max-width: 100%; width: 30rem; box-sizing: border-box; }
-  .logo img { display: block; width: 100%; height: auto; }
-  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .lede { font-size: 1.2rem; text-align: center; margin: 1rem auto 1.75rem; max-width: 38rem; }
-  figure { margin: 0 0 1.5rem; }
-  figure img { display: block; width: 100%; height: auto; border-radius: 0.75rem; }
-  figcaption { color: var(--soft); font-size: 0.9rem; margin-top: 0.4rem; text-align: center; }
-  h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
-  ul { padding-left: 1.4rem; }
-  li { margin: 0.35rem 0; }
-  footer { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
-</style>
 </head>
 <body>
-<header>
-  <span class="studio">YADONE</span>
-  <nav><a href="/privacy/">Privacy</a><a href="#contact">Contact</a></nav>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="/"><img src="/favicon.svg" width="32" height="32" alt="">Yadone</a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="/room-temperature/">Room Temperature</a></li>
+        <li><a href="/press/">Press</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<main>
-<h1>Room Temperature</h1>
-<div class="logo"><img src="logo.png" width="960" height="356" alt="Room Temperature"></div>
-<p class="lede">Two little felt toys, one made to look like fire and one like ice, fall into a split in their owner's table. A first-person co-op puzzle game for two: stand on each other, step through rift gates, and team up with your own past selves. Then outwit them.</p>
-<figure>
-  <img src="screenshot.jpg" width="1280" height="720" alt="Frost, a blue hexagon-shaped felt toy, and Ember, a round red one with a flame on his head, each seen through the other's eyes in split-screen.">
-  <figcaption>Frost and Ember, each through the other's eyes.</figcaption>
-</figure>
 
-<h2>The game</h2>
-<p>Room Temperature is a first-person puzzle game for exactly two, set on one cluttered worktable. Ember comes from the warm rows of a temperature quilt, made to look like fire. Frost comes from the cold rows, made to look like ice. They are, unfortunately, made of felt, and what they find, room after room, is that they are only really useful together.</p>
-<p>No room can be solved by one of them alone. Play side by side in split-screen, or on your own, switching between the two whenever you like.</p>
-<ul>
-  <li>More than 50 levels in seven worlds, over 200 rooms in all</li>
-  <li>Your past selves play back beside you, and in Rival trials they work against you</li>
-  <li>Rift gates, shared weight, light and shadow, and four tools, two each</li>
-  <li>Thinky, not twitchy: nothing gives you less than three seconds</li>
-</ul>
-<p>Coming to PC: Windows and macOS.</p>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero-art">
+    <source media="(max-width: 47.99rem)" srcset="/img/hero-square-900.jpg" width="900" height="900">
+    <img src="/img/hero-1600.jpg" srcset="/img/hero-1600.jpg 1600w, /img/hero-2400.jpg 2400w" sizes="100vw" width="2400" height="775" fetchpriority="high"
+         alt="Ember and Frost, two small felt toys, wave from glowing plates on a long felt worktable, with pale copies of themselves, their past selves, just behind them. Giant spools of thread and pins stand along the back.">
+  </picture>
+  <div class="wrap hero-copy">
+    <div class="patch-in">
+      <h1 id="hero-title" class="rise"><img src="/logo.png" width="960" height="356" alt="Room Temperature"></h1>
+      <p class="lede rise rise-2">Two little felt toys, one made to look like fire and one like ice, fall into a split in their owner's table. A first-person co-op puzzle game for two: stand on each other, step through rift gates, and team up with your own past selves. Then outwit them.</p>
+      <p class="actions rise rise-3">
+        <a class="btn btn--ember" href="/room-temperature/#trailer">Watch the trailer <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/room-temperature/">About the game</a>
+      </p>
+      <p class="hero-note rise rise-4"><span class="tag tag--frost">Coming to PC</span> Windows and macOS</p>
+    </div>
+  </div>
+</section>
+<div class="seam" aria-hidden="true"></div>
 
-<h2>Made with AI tools</h2>
-<p>Room Temperature is directed by one developer and made with AI tools. An AI assistant wrote the game's code, which also builds its art, animation and sound effects, wrote its words and designed its levels, to the developer's direction. The music was made with an AI music generator. No AI runs while you play, and the game does not connect to any AI service.</p>
+<section class="section" aria-labelledby="game-title">
+  <div class="wrap split">
+    <div>
+      <p class="tag tag--ember">The game</p>
+      <h2 id="game-title">Two of you. And everyone you used to be.</h2>
+      <p>Room Temperature is a first-person puzzle game for exactly two, set on one cluttered worktable. Ember comes from the warm rows of a temperature quilt, made to look like fire. Frost comes from the cold rows, made to look like ice. They are, unfortunately, made of felt, and what they find, room after room, is that they are only really useful together.</p>
+      <p>No room can be solved by one of them alone. Play side by side in split-screen, or on your own, switching between the two whenever you like.</p>
+      <ul class="xlist">
+        <li>Your past selves play back beside you, and in Rival trials they work against you</li>
+        <li>Rift gates, shared weight, light and shadow, and four tools, two each</li>
+        <li>Thinky, not twitchy: nothing gives you less than three seconds</li>
+      </ul>
+    </div>
+    <figure class="frame frame--tilt">
+      <img src="/screenshot.jpg" width="1280" height="720" loading="lazy" alt="Frost, a blue hexagon-shaped felt toy, and Ember, a round red one with a flame on his head, each seen through the other's eyes in split-screen.">
+      <figcaption>Frost and Ember, each through the other's eyes.</figcaption>
+    </figure>
+  </div>
+</section>
 
-<h2 id="contact">Contact</h2>
-<p>Questions, bugs or press: <a href="mailto:roomtemperaturegames@hotmail.com">roomtemperaturegames@hotmail.com</a></p>
-<p><a href="/privacy/">Privacy policy</a></p>
+<section class="section section--felt" aria-labelledby="numbers-title">
+  <div class="wrap">
+    <h2 id="numbers-title" class="visually-hidden">The game in numbers</h2>
+    <ul class="stats">
+      <li><b>50+</b><span>levels</span></li>
+      <li><b>7</b><span>worlds on one worktable</span></li>
+      <li><b>200+</b><span>rooms, no two the same puzzle</span></li>
+      <li><b>2</b><span>players, or one playing both</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="duo-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="tag">Meet them</p>
+      <h2 id="duo-title">Ember and Frost</h2>
+      <p class="lede">Stitched from the scraps of one quilt, with a single thread. Only really useful together.</p>
+    </div>
+    <div class="duo">
+      <article class="patch patch--ember char">
+        <img src="/img/characters/ember-wave.webp" width="473" height="560" loading="lazy" alt="Ember waving: a round orange felt toy with three flame-shaped leaves on his head and a golden cord for a tail.">
+        <div>
+          <h3>Ember</h3>
+          <span class="who">He · from the warm rows</span>
+          <p>Warm and bouncy, and overshoots everything. He badly wants to be useful as fire.</p>
+          <p class="tools">His tools: <strong>Cast</strong> and <strong>Link</strong>.</p>
+        </div>
+      </article>
+      <article class="patch patch--frost char">
+        <img src="/img/characters/frost-wave.webp" width="473" height="560" loading="lazy" alt="Frost waving: a blue six-sided felt cushion standing on one point, with square eyes and an antenna.">
+        <div>
+          <h3>Frost</h3>
+          <span class="who">She · from the cold rows</span>
+          <p>Cool, bright and exact. She wants to be useful as ice. Also felt.</p>
+          <p class="tools">Her tools: <strong>Freeze</strong> and <strong>Flip</strong>.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="pictures-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="tag tag--frost">Pictures</p>
+      <h2 id="pictures-title">Rooms you only get out of together</h2>
+    </div>
+    <div class="mosaic-3">
+      <a class="shot" href="/img/shots/03-past-selves.jpg"><img src="/img/shots/03-past-selves-960.jpg" srcset="/img/shots/03-past-selves-960.jpg 960w, /img/shots/03-past-selves.jpg 1920w" sizes="(min-width: 48rem) 60vw, 100vw" width="960" height="540" loading="lazy" alt="Ember and Frost at the start of a warm wooden room, while pale, striped, see-through copies of them, their past selves, walk ahead. Hers has reached a big button plate."></a>
+      <a class="shot" href="/img/shots/06-cast.jpg"><img src="/img/shots/06-cast-960.jpg" width="960" height="540" loading="lazy" alt="A white thread runs from Ember through a slot in an icy wall to Frost, whom he has just thrown to the far side."></a>
+      <a class="shot" href="/img/shots/09-mirrors.jpg"><img src="/img/shots/09-mirrors-960.jpg" width="960" height="540" loading="lazy" alt="Ember and Frost each carry a mirror in a wooden frame on their heads. A beam of light turns a corner on Ember's mirror."></a>
+    </div>
+    <p class="actions"><a class="btn btn--ghost" href="/room-temperature/#pictures">The trailer and more pictures <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="studio-title">
+  <div class="wrap duo">
+    <article class="patch">
+      <img class="studio-pair" src="/img/characters/pair-high-five.webp" width="620" height="560" loading="lazy" alt="Ember and Frost give each other a high five.">
+      <p class="tag tag--ember">The studio</p>
+      <h2 id="studio-title">Yadone</h2>
+      <p>Yadone is a one-person game studio, making Room Temperature.</p>
+      <ul class="xlist">
+        <li><a href="/press/">Press kit</a>: facts, descriptions, pictures, the trailer and the logo</li>
+        <li><a href="/support/">Support</a>: questions, bug reports and where the game keeps its files</li>
+      </ul>
+    </article>
+    <article class="patch" id="ai">
+      <p class="tag tag--frost">How it is made</p>
+      <h2>Made with AI tools</h2>
+      <p>Room Temperature is directed by one developer and made with AI tools. An AI assistant wrote the game's code, which also builds its art, animation and sound effects, wrote its words and designed its levels, to the developer's direction. The music was made with an AI music generator. The two characters, and the look of the rooms' edges and floors, follow pictures from an AI image generator. No AI runs while you play, and the game does not connect to any AI service.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section cta" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="tag">Contact</p>
+    <h2 id="contact-title">Questions, bugs or press?</h2>
+    <p class="lede">Write any time. Yadone reads everything.</p>
+    <p class="actions"><a class="btn btn--ember" href="mailto:roomtemperaturegames@hotmail.com">roomtemperaturegames@hotmail.com</a></p>
+  </div>
+</section>
 </main>
-<footer>© 2026 Yadone. Room Temperature, Ember and Frost are Yadone's.</footer>
+
+<footer class="site-foot">
+  <div class="seam" aria-hidden="true"></div>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="mark" href="/"><img src="/favicon.svg" width="32" height="32" alt="">Yadone</a>
+      <p>A one-person game studio, making Room Temperature: a first-person co-op puzzle game for two.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="foot-h">Pages</p>
+      <ul>
+        <li><a href="/room-temperature/">Room Temperature</a></li>
+        <li><a href="/press/">Press kit</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Write to us</p>
+      <p><a class="mail" href="mailto:roomtemperaturegames@hotmail.com">roomtemperaturegames<wbr>@hotmail.com</a></p>
+    </div>
+  </div>
+  <div class="wrap foot-base"><p>© 2026 Yadone. Room Temperature, Ember and Frost are Yadone's.</p></div>
+</footer>
 </body>
 </html>
