@@ -2,7 +2,9 @@
    Art direction: the felt worktable of the game. Warm cream felt and warm charcoal, Ember's orange and Frost's blue,
    running stitches round every patch, and the Seam (warm on one side, cool on the other, a stitch down the middle).
    Type: Baloo 2 for display and Atkinson Hyperlegible Next for reading, both self-hosted under the SIL OFL (fonts/).
-   Nothing is told apart by colour alone: every warm or cool thing also carries a name or a label. */
+   Nothing is told apart by colour alone: every warm or cool thing also carries a name or a label.
+   Motion (the end of this file) is only for people who have not asked for less, and moves only transform and opacity
+   (and the stroke of the logo's thread). /site.js adds what CSS cannot do alone; without it every page is complete. */
 
 @font-face { font-family: "Baloo 2"; src: url("/fonts/baloo2.woff") format("woff"); font-weight: 400 800; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("/fonts/atkinson-hyperlegible-next.woff") format("woff");
@@ -40,7 +42,7 @@
 
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-gutter: stable; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 400 1.0625rem/1.65 var(--text); font-feature-settings: "kern"; text-rendering: optimizeLegibility; }
 img, video, picture { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -105,14 +107,76 @@ main { flex: 1 0 auto; }
         letter-spacing: 0.16em; padding: 0.3rem 0; }
 .mark img { width: 2rem; height: 2rem; }
 .mark:hover { text-decoration: none; }
+.site-nav { margin-left: auto; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
-.site-nav a { display: inline-block; padding: 0.55rem 0.9rem; border-radius: 999px; text-decoration: none; font-weight: 600;
+.site-nav a { position: relative; overflow: hidden; display: inline-block; padding: 0.55rem 0.9rem; border-radius: 999px; text-decoration: none; font-weight: 600;
               transition: background-color 0.18s ease; }
 .site-nav a:hover { background: var(--paper-3); }
 .site-nav a[aria-current="page"] { font-weight: 800; text-decoration: underline dashed 2px; text-underline-offset: 0.4em; }
+/* A running stitch pulled in under a link you point at */
+.site-nav a::after { content: ""; position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.4rem; height: 2px; border-radius: 2px; pointer-events: none;
+                     background: repeating-linear-gradient(90deg, var(--ember-deep) 0 7px, transparent 7px 11px, var(--frost-deep) 11px 18px, transparent 18px 22px);
+                     transform: translateX(-130%); }
+.site-nav a[aria-current="page"]::after { display: none; }
+
+/* Where else the game lives: Discord, Instagram, YouTube. Each symbol is drawn here (the sprite at the top of every
+   page), always with the platform's name beside it or as the link's name. */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.socials { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.social { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; min-width: 2.75rem; justify-content: center;
+          padding: 0.35rem 0.65rem; border-radius: 999px; text-decoration: none; font-weight: 600; transition: background-color 0.18s ease; }
+.social:hover { background: var(--paper-3); }
+.social svg, .pill svg, .btn svg, .channel svg { width: 1.25rem; height: 1.25rem; flex: none; position: relative; }
+/* The glow behind a symbol: warm on one side, cool on the other, like the seam */
+.social::before, .pill::before { content: ""; position: absolute; width: 2.4rem; height: 2.4rem; left: 0.1rem; top: 50%; margin-top: -1.2rem; border-radius: 50%;
+                                 background: radial-gradient(circle at 34% 50%, rgba(232, 98, 42, 0.55), transparent 62%),
+                                             radial-gradient(circle at 66% 50%, rgba(63, 147, 214, 0.55), transparent 62%);
+                                 opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+.social:hover::before, .social:focus-visible::before, .pill:hover::before, .pill:focus-visible::before { opacity: 1; }
+.socials--head { padding-left: 0.6rem; border-left: 2px dashed var(--line); }
+.socials--head .social-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 72rem) {
+  .socials--head .social-name { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+}
+.socials--foot { display: grid; gap: 0.1rem; }
+.socials--foot .social { justify-content: flex-start; padding: 0.2rem 0; min-height: 2.25rem; gap: 0.6rem; }
+.socials--foot .social:hover { background: none; }
+.socials--foot .social::before { left: -0.55rem; }
+
+/* Pills: the bigger links, in banners and closing bands */
+.pill { position: relative; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.62rem 1.1rem 0.62rem 0.85rem; border-radius: 999px;
+        background: var(--card); color: var(--ink); border: 1.5px solid var(--line); font-weight: 700; text-decoration: none; line-height: 1.1;
+        box-shadow: 0 1px 2px rgba(42, 26, 18, 0.06), 0 6px 16px -10px rgba(42, 26, 18, 0.35);
+        transition: border-color 0.18s ease, transform 0.2s cubic-bezier(.2, .7, .2, 1); }
+.pill::after { content: ""; position: absolute; inset: 3px; border-radius: inherit; border: 1.5px dashed var(--stitch); opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+.pill:hover { border-color: var(--ink-2); text-decoration: none; }
+.pill:hover::after { opacity: 1; }
+.pill::before { left: 0.3rem; }
+.pill svg { width: 1.3rem; height: 1.3rem; }
+.follow { margin: 1.5rem 0 0; }
+.follow-h { font: 700 0.76rem/1 var(--text); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.75rem; }
+.follow .socials { gap: 0.55rem; }
+.cta .follow .socials { justify-content: center; }
+.section--felt .pill { background: var(--felt-2); color: var(--felt-ink); border-color: rgba(246, 236, 223, 0.2); }
+
+/* The official channels, on the press kit */
+.channels { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+.channels > li { display: flex; }
+.channel { position: relative; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "badge name" "handle handle" "url url";
+           gap: 0.3rem 0.9rem; align-items: center; align-content: start;
+           padding: 1.4rem 1.5rem 1.5rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); text-decoration: none;
+           transition: transform 0.25s cubic-bezier(.2, .7, .2, 1); }
+.channel::after { content: ""; position: absolute; inset: 9px; border-radius: calc(var(--radius) - 9px); border: 2px dashed var(--stitch); pointer-events: none; }
+.channel .badge { grid-area: badge; margin-bottom: 0.45rem; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--paper-3); }
+.channels > li:nth-child(odd) .badge { background: var(--ember-wash); color: var(--ember-deep); }
+.channels > li:nth-child(even) .badge { background: var(--frost-wash); color: var(--frost-deep); }
+.channel svg { width: 1.7rem; height: 1.7rem; }
+.channel .c-name { grid-area: name; margin-bottom: 0.45rem; font: 800 1.45rem/1.1 var(--display); }
+.channel .c-handle { grid-area: handle; font-weight: 700; overflow-wrap: anywhere; }
+.channel .c-url { grid-area: url; color: var(--ink-2); font-size: 0.92rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 
 /* The Seam: warm on one side, cool on the other, a running stitch along it. */
-.seam { height: 0.6rem; background: linear-gradient(90deg, var(--ember) 0 50%, var(--frost) 50% 100%); position: relative; }
+.seam { height: 0.6rem; background: linear-gradient(90deg, var(--ember) 0 50%, var(--frost) 50% 100%); position: relative; overflow: hidden; }
 .seam::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px;
                background: repeating-linear-gradient(90deg, var(--thread) 0 12px, transparent 12px 22px); }
 
@@ -125,9 +189,12 @@ main { flex: 1 0 auto; }
 .section-head p { margin-bottom: 0; }
 .stitch-rule { border: 0; height: 2px; margin: 0; background: repeating-linear-gradient(90deg, var(--stitch) 0 12px, transparent 12px 22px); }
 
-/* Home hero */
+/* Home hero: the key art in four layers that stack exactly (img/hero/): the table, the past selves, Ember and Frost.
+   Every layer is the whole frame, cut the same way, so they line up at any size; only the characters move. */
 .hero { position: relative; overflow: hidden; background: var(--paper-2); }
-.hero-art img { width: 100%; height: 100%; object-fit: cover; }
+.hero-art { position: relative; overflow: hidden; }
+.layer { position: absolute; inset: 0; }
+.layer img { width: 100%; height: 100%; object-fit: cover; }
 .hero-copy { position: relative; z-index: 1; }
 .hero h1 { margin: 0 0 1.1rem; max-width: 30rem; }
 .hero h1 img { width: 100%; filter: drop-shadow(0 6px 16px rgba(42, 26, 18, 0.25)); }
@@ -135,16 +202,16 @@ main { flex: 1 0 auto; }
 .hero-note { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; font-weight: 600; }
 .hero-note .tag { margin: 0; }
 @media (min-width: 48rem) {
-  .hero { min-height: clamp(34rem, 58vw, 47rem); display: grid; align-items: center; }
+  .hero { min-height: clamp(36rem, 58vw, 48rem); display: grid; align-items: center; }
   .hero-art { position: absolute; inset: 0; }
-  .hero-art img { object-position: 82% 62%; }
+  .layer img { object-position: 82% 62%; }
   .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
                   background: linear-gradient(90deg, rgba(var(--hero-fade), 0.97) 0%, rgba(var(--hero-fade), 0.9) 34%, rgba(var(--hero-fade), 0.35) 54%, rgba(var(--hero-fade), 0) 66%); }
   .hero-copy { z-index: 2; padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
   .hero-copy > * { max-width: 32rem; }
 }
 @media (max-width: 47.99rem) {
-  .hero-art img { aspect-ratio: 1 / 1; }
+  .hero-art { aspect-ratio: 1 / 1; }
   .hero-copy { margin-top: -3.5rem; padding-bottom: 2.75rem; }
   .hero-copy .patch-in { background: var(--paper); border-radius: var(--radius); padding: 1.4rem 1.25rem 1.5rem; box-shadow: var(--shadow); position: relative; }
   .hero h1 { max-width: 20rem; margin-left: auto; margin-right: auto; }
@@ -160,6 +227,40 @@ main { flex: 1 0 auto; }
 .page-head h1.logo-title { max-width: 30rem; }
 .page-head h1.logo-title img { width: 100%; }
 @media (min-width: 48rem) { .page-head .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+@media (min-width: 56rem) { .page-head--game .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); } }
+.page-head--game .wrap { padding-bottom: clamp(3.25rem, 6vw, 4.5rem); }
+
+/* The game page's banner: a few seconds of the game, looping, in a felt frame (media/game-loop.*) */
+.loop-frame { position: relative; margin: 0 0 1.5rem; }
+.loop { position: relative; padding: 0.55rem; border-radius: var(--radius); background: var(--felt-2); box-shadow: var(--shadow); rotate: -1.2deg; }
+.loop::after { content: ""; position: absolute; inset: 0.3rem; border-radius: calc(var(--radius) - 0.3rem); border: 2px dashed rgba(246, 236, 223, 0.35); pointer-events: none; }
+.loop video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(var(--radius) - 0.45rem); background: #2a1d16; }
+.loop-toggle { position: absolute; z-index: 2; right: 1.1rem; bottom: 1.1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+               border-radius: 50%; border: 2px dashed rgba(255, 250, 242, 0.7); background: rgba(22, 16, 13, 0.78); color: #fffaf2; cursor: pointer;
+               --focus: #9fd0ff; transition: transform 0.18s ease; }
+.loop-toggle svg { width: 1.1rem; height: 1.1rem; }
+.loop-toggle .i-play, .loop-toggle.is-paused .i-pause { display: none; }
+.loop-toggle.is-paused .i-play { display: block; }
+.loop-pair { position: absolute; z-index: 3; left: -1.25rem; bottom: -2.4rem; width: clamp(6.5rem, 26%, 9.5rem); rotate: -5deg;
+             filter: drop-shadow(0 10px 12px rgba(42, 26, 18, 0.3)); }
+@media (max-width: 55.99rem) {
+  .page-head--game .wrap { grid-template-columns: minmax(0, 1fr); }
+  .loop-frame { margin: 0.5rem 0.25rem 1.75rem; max-width: 40rem; }
+  .loop-pair { left: -0.4rem; bottom: -1.9rem; width: 6rem; }
+}
+
+/* The logo, sewn on: a running stitch in Ember's and Frost's colours draws itself under it */
+.logo-stitch { position: relative; }
+.stitch-line { display: block; width: 94%; height: auto; margin: -0.35rem 0 0 2%; overflow: visible; }
+.stitch-line .run { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 10 8; }
+.stitch-line .draw { fill: none; stroke: #fff; stroke-width: 14; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.stitch-line .knot { stroke: none; }
+.stitch-line .warm { stop-color: var(--ember-deep); }
+.stitch-line .cool { stop-color: var(--frost-deep); }
+.stitch-line .k-warm { fill: var(--ember-deep); }
+.stitch-line .k-cool { fill: var(--frost-deep); }
+.hero .stitch-line { margin-top: -0.6rem; }
+@media (max-width: 47.99rem) { .hero .stitch-line { margin-left: auto; margin-right: auto; } }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
 .chips li { padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 0.92rem; font-weight: 600; }
 .chips a { text-decoration: none; }
@@ -200,7 +301,7 @@ main { flex: 1 0 auto; }
 .stats span { color: var(--felt-ink-2); font-weight: 600; }
 
 /* Ember and Frost */
-.duo { display: grid; gap: var(--gap); }
+.duo { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 48rem) { .duo { grid-template-columns: 1fr 1fr; } }
 .char { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.25rem; align-items: center; }
 .char img { width: 100%; max-width: 12.5rem; margin: 0 auto; filter: drop-shadow(0 12px 14px rgba(42, 26, 18, 0.22)); }
@@ -316,13 +417,15 @@ details.describe[open] { padding-bottom: 0.9rem; }
 /* Footer: the bottom of the table */
 .site-foot { background: var(--felt); color: var(--felt-ink); --focus: #9fd0ff; }
 .foot-grid { display: grid; gap: 2rem 3rem; padding-top: clamp(2.75rem, 6vw, 4rem); padding-bottom: 2rem; }
-@media (min-width: 48rem) { .foot-grid { grid-template-columns: 1.4fr 0.9fr 1.3fr; } }
+@media (min-width: 36rem) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 60rem) { .foot-grid { grid-template-columns: 1.35fr 0.8fr 0.9fr 1.15fr; } }
 .site-foot .mark { color: var(--felt-ink); }
 .site-foot p { color: var(--felt-ink-2); margin: 0.75rem 0 0; max-width: 24rem; }
 .site-foot .foot-h { font: 700 0.76rem/1 var(--text); letter-spacing: 0.14em; text-transform: uppercase; color: var(--felt-ink-2); margin: 0.4rem 0 0.9rem; }
 .site-foot ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
 .site-foot a { color: var(--felt-ink); }
 .site-foot .mail { overflow-wrap: break-word; }
+.site-foot .social { color: var(--felt-ink); font-weight: 600; }
 .foot-base { padding-bottom: 1.6rem; }
 .site-foot .foot-base p { margin: 0; padding-top: 1.1rem; border-top: 2px dashed rgba(246, 236, 223, 0.16); font-size: 0.9rem; max-width: none; }
 
@@ -343,35 +446,172 @@ details.describe[open] { padding-bottom: 0.9rem; }
   .facts.stack th { border-bottom: 0; padding-bottom: 0.2rem; }
   .facts.stack td { padding-top: 0.2rem; }
   .site-head { position: static; }
-  .site-head .wrap { justify-content: center; padding-top: 0.75rem; padding-bottom: 0.4rem; }
-  .site-nav { width: 100%; }
+  .site-head .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "mark social" "nav nav";
+                     padding-top: 0.6rem; padding-bottom: 0.4rem; gap: 0.3rem 0.5rem; }
+  .site-head .mark { grid-area: mark; }
+  .socials--head { grid-area: social; border-left: 0; padding-left: 0; gap: 0; }
+  .socials--head .social { padding: 0.35rem; }
+  .site-nav { grid-area: nav; width: 100%; margin-left: 0; }
   .site-nav ul { justify-content: center; flex-wrap: nowrap; gap: 0; border-top: 2px dashed var(--line); padding-top: 0.35rem; }
-  .site-nav a { padding: 0.55rem 0.7rem; font-size: 0.95rem; }
+  .site-nav a { padding: 0.55rem clamp(0.4rem, 2.2vw, 0.7rem); font-size: clamp(0.85rem, 3.6vw, 0.95rem); white-space: nowrap; }
   .facts th { width: 42%; }
   .btn { width: 100%; justify-content: center; }
   .actions { flex-direction: column; }
+  /* On a phone the game page's pictures are a row you swipe */
+  .gallery--mosaic { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.85rem; padding: 0.25rem 0 1rem;
+                     margin: 0 calc(-1 * clamp(1.1rem, 4vw, 2.5rem)); padding-left: clamp(1.1rem, 4vw, 2.5rem); padding-right: clamp(1.1rem, 4vw, 2.5rem);
+                     scroll-padding: 0 clamp(1.1rem, 4vw, 2.5rem); overscroll-behavior-x: contain; }
+  .gallery--mosaic > li { flex: 0 0 86%; scroll-snap-align: start; }
+  .swipe-hint { display: block; }
+}
+.swipe-hint { display: none; margin: 0.5rem 0 0; font-size: 0.92rem; color: var(--ink-2); }
+.lost .follow .socials { justify-content: center; }
+html.lb-open { overflow: hidden; }
+
+/* The picture viewer (site.js): a dark felt sheet over the page, the picture, its caption and three buttons */
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+            background: transparent; color: #f6ecdf; --focus: #9fd0ff; overflow: hidden; }
+.lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; }
+.lightbox::backdrop { background: rgba(14, 9, 7, 0.92); }
+.lb-fig { margin: 0; display: grid; place-items: center; width: 100%; height: 100%; padding: 4.25rem clamp(0.75rem, 6vw, 5.5rem) 0; min-height: 0; }
+.lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 1rem; box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.8);
+          background: #2a1d16; touch-action: pan-y; }
+.lb-foot { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; padding: 0.9rem 1.25rem 1.25rem; }
+.lb-cap { margin: 0; max-width: 46rem; text-align: center; color: #e9dccb; font-size: 1rem; }
+.lb-count { position: absolute; top: 1.35rem; left: 1.35rem; margin: 0; font: 700 0.8rem/1 var(--text); letter-spacing: 0.14em; text-transform: uppercase; color: #d9c7b3; }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border-radius: 50%; cursor: pointer;
+          border: 2px dashed rgba(246, 236, 223, 0.5); background: rgba(246, 236, 223, 0.1); color: #f6ecdf; transition: background-color 0.18s ease; }
+.lb-btn:hover { background: rgba(246, 236, 223, 0.22); }
+.lb-btn svg { width: 1.3rem; height: 1.3rem; }
+.lb-close { top: 0.75rem; right: 0.75rem; }
+.lb-prev { left: 1rem; top: 50%; margin-top: -1.5rem; }
+.lb-next { right: 1rem; top: 50%; margin-top: -1.5rem; }
+.lb-full { color: #f6ecdf; font-weight: 700; white-space: nowrap; }
+@media (max-width: 40rem) {
+  .lb-prev, .lb-next { top: auto; bottom: 1rem; margin-top: 0; }
+  .lb-foot { flex-direction: column; gap: 0.4rem; padding: 0.75rem 4.5rem 1.4rem; }
 }
 
-/* Motion, only for those who have not asked for less */
+/* The thread down the page: it is sewn in as you scroll (scroll-driven where the browser can, site.js elsewhere).
+   It sits in the left margin, outside the text; on a phone it runs along the top. Decoration only. */
+.thread { display: none; position: fixed; z-index: 15; top: 0; bottom: 0; width: 14px; pointer-events: none; overflow: hidden;
+          left: calc(max(0px, (100vw - var(--wrap)) / 2) + 0.25rem); }
+.thread-run { position: absolute; top: 0; bottom: 0; left: 5px; width: 4px; transform: translateY(-100%); will-change: transform; }
+.thread-run::before { content: ""; position: absolute; inset: 0; border-radius: 2px;
+                      background: repeating-linear-gradient(180deg, var(--ember) 0 10px, transparent 10px 15px, var(--frost) 15px 25px, transparent 25px 30px); }
+.thread-needle { position: absolute; left: -3px; top: 100%; width: 10px; height: 34px; margin-top: -4px; color: var(--ink-2); }
+.thread-needle svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 47.99rem) {
+  .thread { left: 0; right: 0; bottom: auto; width: auto; height: 3px; }
+  .thread-run { left: 0; right: 0; top: 0; bottom: 0; width: auto; transform: translateX(-100%); }
+  .thread-run::before { background: repeating-linear-gradient(90deg, var(--ember) 0 10px, transparent 10px 15px, var(--frost) 15px 25px, transparent 25px 30px); }
+  .thread-needle { display: none; }
+}
+
+/* Hover states that are not motion, for everyone */
+.btn--ghost::after { border-color: currentColor; opacity: 0; transition: opacity 0.2s ease; }
+.btn--ghost:hover::after { opacity: 0.45; }
+.site-nav a:hover::after { transform: none; }
+
+/* Motion, only for those who have not asked for less. It moves transform and opacity (and the logo's thread, drawn
+   with its stroke): nothing changes the layout, nothing flashes, and only the two heroes loop. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+
+  /* Arriving: a page's first lines rise in, one after another */
   .rise { animation: rise 0.8s cubic-bezier(.2, .7, .2, 1) both; }
   .rise-2 { animation-delay: 0.12s; }
   .rise-3 { animation-delay: 0.24s; }
   .rise-4 { animation-delay: 0.36s; }
+  .rise-5 { animation-delay: 0.48s; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes fade-in { from { opacity: 0; } }
+
+  /* The logo is set down like a patch, then its thread sews itself on, from the warm end to the cool one */
+  .logo-stitch > img { animation: patch-on 0.95s cubic-bezier(.2, .8, .25, 1.15) both; }
+  @keyframes patch-on { 0% { opacity: 0; transform: translateY(12px) scale(0.94) rotate(-1.5deg); }
+                        60% { opacity: 1; transform: translateY(-2px) scale(1.015) rotate(0.4deg); }
+                        100% { opacity: 1; transform: none; } }
+  .stitch-line .draw { animation: draw 1.5s 0.6s cubic-bezier(.65, 0, .35, 1) both; }
+  .stitch-line .k-warm { animation: fade-in 0.3s 0.55s both; }
+  .stitch-line .k-cool { animation: fade-in 0.3s 2s both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  /* The seam under each page's top is sewn across, once */
+  .hero + .seam::after, .page-head + .seam::after { animation: sew 1.6s 0.35s cubic-bezier(.65, 0, .35, 1) both; }
+  @keyframes sew { from { transform: translateX(-100%); } to { transform: none; } }
+
+  /* The home hero lives. The table, the past selves and the two stand at different depths: site.js shifts them a
+     little with the pointer and the scroll (--mx, --my, --sy). Ember bounces, Frost breathes, and the past selves
+     fade a little and back, like a recording. */
+  .layer { transform: translate3d(calc(var(--mx, 0) * var(--depth, 0) * -1px), calc(var(--my, 0) * var(--depth, 0) * -1px + var(--sy, 0) * var(--lift, 0) * 1px), 0); }
+  .layer--table { --depth: 5; --lift: 0.24; }
+  .layer--past { --depth: 9; --lift: 0.17; }
+  .layer--ember, .layer--frost { --depth: 15; --lift: 0.1; }
+  .layer--ember img { animation: ember-bob 3.2s cubic-bezier(.45, 0, .55, 1) 1.2s infinite; }
+  .layer--frost img { animation: frost-breathe 4.6s ease-in-out 1.8s infinite; }
+  .layer--past img { animation: recording 6s ease-in-out 1s infinite; }
+  @keyframes ember-bob { 0%, 56%, 100% { translate: 0 0; } 13% { translate: 0 -0.9%; } 26% { translate: 0 0; } 38% { translate: 0 -0.4%; } }
+  @keyframes frost-breathe { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.45%; } }
+  @keyframes recording { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+  /* Sections and cards rise, or unfold like cloth, as they come into view, a few at a time (site.js marks them;
+     without it they are simply there). A cloth tag swings on its hole as its heading arrives. */
+  .reveal { opacity: 0; translate: 0 1.75rem;
+            transition: opacity 0.7s cubic-bezier(.2, .7, .2, 1), translate 0.85s cubic-bezier(.2, .7, .2, 1), scale 0.85s cubic-bezier(.2, .7, .2, 1);
+            transition-delay: calc(var(--i, 0) * 90ms); }
+  .reveal.unfold { transform-origin: 50% 0; scale: 1 0.92; translate: 0 1.25rem; }
+  .reveal.in { opacity: 1; translate: 0 0; scale: 1; }
+  .section-head.in > .tag, .cta > .wrap > .tag.in { animation: swing 1.1s 0.15s cubic-bezier(.3, .6, .3, 1) both; transform-origin: 0.8em 50%; }
+  @keyframes swing { 0% { rotate: -9deg; } 35% { rotate: 5deg; } 65% { rotate: -2deg; } 100% { rotate: 0deg; } }
+
+  /* Felt to the touch: things lift when you point, sink when you press, and their stitches tighten */
   .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(1px) scale(0.97); transition-duration: 0.08s; }
   .btn:hover .arrow { transform: translateX(3px); }
+  .btn::after { transition: opacity 0.2s ease, transform 0.3s cubic-bezier(.2, .7, .2, 1); }
+  .btn--ember:hover::after { transform: scale(0.97); }
+  .site-nav a::after { transition: transform 0.4s cubic-bezier(.2, .7, .2, 1); }
+  .pill:hover { transform: translateY(-2px); }
+  .pill:active, .social:active, .loop-toggle:active { transform: scale(0.95); transition-duration: 0.08s; }
+  .social, .loop-toggle { transition: background-color 0.18s ease, transform 0.2s cubic-bezier(.2, .7, .2, 1); }
+  .social:hover svg, .social:focus-visible svg, .pill:hover svg, .pill:focus-visible svg, .channel:hover svg, .btn:hover svg { animation: wobble 0.7s cubic-bezier(.3, .6, .3, 1); }
+  @keyframes wobble { 0% { rotate: 0deg; scale: 1; } 25% { rotate: -13deg; scale: 1.14; } 50% { rotate: 9deg; scale: 1.06; } 75% { rotate: -4deg; } 100% { rotate: 0deg; scale: 1; } }
+  .channel:hover { transform: translateY(-4px) rotate(-0.4deg); }
   .cards .patch, .duo .patch { transition: transform 0.25s cubic-bezier(.2, .7, .2, 1), box-shadow 0.25s ease; }
   .cards li:nth-child(odd) .patch:hover { transform: translateY(-4px) rotate(-0.5deg); }
   .cards li:nth-child(even) .patch:hover { transform: translateY(-4px) rotate(0.5deg); }
   .duo .patch:hover img { animation: hop 0.6s cubic-bezier(.3, .6, .3, 1); }
   @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px) rotate(-3deg); } 70% { transform: translateY(0) rotate(1deg); } }
   .shot:hover img, .shot:focus-visible img { transform: scale(1.04); }
+  .files a:hover .ext { animation: drop 0.5s cubic-bezier(.3, .6, .3, 1); }
+  @keyframes drop { 40% { translate: 0 4px; } 70% { translate: 0 -1px; } }
+  .faq details[open] .answer { animation: rise 0.4s cubic-bezier(.2, .7, .2, 1) both; }
+  .loop-toggle:hover { transform: scale(1.06); }
+
+  /* The picture viewer opens softly, and each picture slides in from the side it came from */
+  .lightbox[open], .lightbox[open]::backdrop { animation: fade-in 0.28s ease both; }
+  .lb-img.lb-in { animation: lb-in 0.45s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes lb-in { from { opacity: 0; transform: translateX(calc(var(--dir, 0) * 2.5rem)) scale(0.97); } }
+
+  /* The thread down the page, tied to the scroll */
+  @supports (animation-timeline: scroll()) {
+    .thread { display: block; }
+    .thread-run { animation: thread-y linear both; animation-timeline: scroll(root block); }
+    @media (max-width: 47.99rem) { .thread-run { animation-name: thread-x; } }
+  }
+  .thread-js .thread { display: block; }
+  .thread-js .thread-run { transform: translateY(calc((var(--p, 0) - 1) * 100%)); }
+  @keyframes thread-y { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  @keyframes thread-x { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 47.99rem) {
+  .thread-js .thread-run { transform: translateX(calc((var(--p, 0) - 1) * 100%)); }
 }
 
 @media print {
-  .site-head, .skip, .seam { display: none; }
+  .site-head, .skip, .seam, .thread, .lightbox, .loop-toggle, .follow { display: none; }
+  .reveal { opacity: 1 !important; translate: none !important; scale: none !important; }
   .section, .page-head { padding: 1rem 0; background: none; }
   .site-foot { background: none; color: #000; }
 }

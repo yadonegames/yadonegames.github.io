@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Nothing on this site loads from anywhere else: no fonts, scripts or trackers from other places, no cookies. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- Nothing on this site loads from anywhere else: no fonts, scripts or trackers from other places, no cookies. Its one script, /site.js, is its own and only adds motion and the picture viewer. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbf5ea" media="(prefers-color-scheme: light)">
@@ -14,9 +14,17 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
 <!-- The page GitHub Pages shows for any address it does not have. Every link and picture is absolute (from /), so it works at any depth. -->
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <!-- The three symbols, drawn for this site: Discord's controller face, Instagram's camera, YouTube's play button. -->
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8.75 3.05 9.35 4.3C11.1 4.05 12.9 4.05 14.65 4.3L15.25 3.05C17.05 3.35 18.75 3.9 20.35 4.6 22.95 8.45 24.2 12.95 23.8 17.95 21.9 19.4 19.95 20.45 17.95 21.05 17.5 20.45 17.05 19.8 16.65 19.1 17.3 18.85 17.9 18.55 18.45 18.2L18.05 17.85C14.1 19.65 9.9 19.65 5.95 17.85L5.55 18.2C6.1 18.55 6.7 18.85 7.35 19.1 6.95 19.8 6.5 20.45 6.05 21.05 4.05 20.45 2.1 19.4.2 17.95-.2 12.95 1.05 8.45 3.65 4.6 5.25 3.9 6.95 3.35 8.75 3.05ZM8.05 10.55C6.9 10.55 5.95 11.6 5.95 12.95S6.9 15.35 8.05 15.35 10.15 14.3 10.15 12.95 9.2 10.55 8.05 10.55ZM15.95 10.55C14.8 10.55 13.85 11.6 13.85 12.95S14.8 15.35 15.95 15.35 18.05 14.3 18.05 12.95 17.1 10.55 15.95 10.55Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2.05" y="2.05" width="19.9" height="19.9" rx="5.6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="17.45" cy="6.55" r="1.35" fill="currentColor"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 4C7.9 4 4.6 4.15 3.1 4.5 1.8 4.85.95 5.8.75 7.1.5 8.65.45 10.3.45 12S.5 15.35.75 16.9C.95 18.2 1.8 19.15 3.1 19.5 4.6 19.85 7.9 20 12 20S19.4 19.85 20.9 19.5C22.2 19.15 23.05 18.2 23.25 16.9 23.5 15.35 23.55 13.7 23.55 12S23.5 8.65 23.25 7.1C23.05 5.8 22.2 4.85 20.9 4.5 19.4 4.15 16.1 4 12 4ZM9.6 8.5V15.5L15.65 12Z"/></symbol>
+  <symbol id="i-needle" viewBox="0 0 10 34"><path fill="currentColor" fill-rule="evenodd" d="M5 .8C6 .8 6.6 1.6 6.6 2.7V25.5L5 33.4 3.4 25.5V2.7C3.4 1.6 4 .8 5 .8ZM5 3C4.6 3 4.35 3.3 4.35 3.7V8.2C4.35 8.6 4.6 8.9 5 8.9S5.65 8.6 5.65 8.2V3.7C5.65 3.3 5.4 3 5 3Z"/></symbol>
+</svg>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="site-head">
   <div class="wrap">
@@ -28,6 +36,11 @@
         <li><a href="/support/">Support</a></li>
       </ul>
     </nav>
+    <ul class="socials socials--head" aria-label="Room Temperature elsewhere">
+      <li><a class="social" href="https://discord.gg/KD4gPzbtES" aria-label="Room Temperature on Discord"><svg aria-hidden="true" focusable="false"><use href="#i-discord"/></svg><span class="social-name">Discord</span></a></li>
+      <li><a class="social" href="https://www.instagram.com/room.temperature.games/" aria-label="Room Temperature on Instagram"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span class="social-name">Instagram</span></a></li>
+      <li><a class="social" href="https://www.youtube.com/@RoomTemperatureGame" aria-label="Room Temperature on YouTube"><svg aria-hidden="true" focusable="false"><use href="#i-youtube"/></svg><span class="social-name">YouTube</span></a></li>
+    </ul>
   </div>
 </header>
 
@@ -41,6 +54,14 @@
       <a class="btn btn--ember" href="/">Back to the start <span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn btn--ghost" href="/room-temperature/">Room Temperature</a>
     </p>
+    <div class="follow rise rise-5">
+      <p class="follow-h" id="follow-lost">Or come and say hello</p>
+      <ul class="socials" aria-labelledby="follow-lost">
+        <li><a class="pill" href="https://discord.gg/KD4gPzbtES" aria-label="Room Temperature on Discord"><svg aria-hidden="true" focusable="false"><use href="#i-discord"/></svg>Discord</a></li>
+        <li><a class="pill" href="https://www.instagram.com/room.temperature.games/" aria-label="Room Temperature on Instagram"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>Instagram</a></li>
+        <li><a class="pill" href="https://www.youtube.com/@RoomTemperatureGame" aria-label="Room Temperature on YouTube"><svg aria-hidden="true" focusable="false"><use href="#i-youtube"/></svg>YouTube</a></li>
+      </ul>
+    </div>
   </div>
 </main>
 
@@ -61,11 +82,20 @@
       </ul>
     </nav>
     <div>
+      <p class="foot-h" id="foot-follow">Follow the game</p>
+      <ul class="socials socials--foot" aria-labelledby="foot-follow">
+        <li><a class="social" href="https://discord.gg/KD4gPzbtES" aria-label="Room Temperature on Discord"><svg aria-hidden="true" focusable="false"><use href="#i-discord"/></svg><span class="social-name">Discord</span></a></li>
+        <li><a class="social" href="https://www.instagram.com/room.temperature.games/" aria-label="Room Temperature on Instagram"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span class="social-name">Instagram</span></a></li>
+        <li><a class="social" href="https://www.youtube.com/@RoomTemperatureGame" aria-label="Room Temperature on YouTube"><svg aria-hidden="true" focusable="false"><use href="#i-youtube"/></svg><span class="social-name">YouTube</span></a></li>
+      </ul>
+    </div>
+    <div>
       <p class="foot-h">Write to us</p>
       <p><a class="mail" href="mailto:roomtemperaturegames@hotmail.com">roomtemperaturegames<wbr>@hotmail.com</a></p>
     </div>
   </div>
   <div class="wrap foot-base"><p>© 2026 Yadone. Room Temperature, Ember and Frost are Yadone's.</p></div>
 </footer>
+<div class="thread" aria-hidden="true"><div class="thread-run"><span class="thread-needle"><svg focusable="false"><use href="#i-needle"/></svg></span></div></div>
 </body>
 </html>
